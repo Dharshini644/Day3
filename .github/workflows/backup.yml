@@ -2,8 +2,8 @@ name: Git Repository Backup
 
 on:
   schedule:
-    - cron: 'H * * * *'   # Runs every hour
-  workflow_dispatch:       # Can also run manually
+    - cron: '*/5 * * * *'   # every 5 minutes
+  workflow_dispatch:         # manual trigger
 
 jobs:
   backup-repo:
