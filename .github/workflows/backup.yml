@@ -1,0 +1,35 @@
+name: Git Repository Backup
+
+on:
+  schedule:
+    - cron: 'H * * * *'   # Runs every hour
+  workflow_dispatch:       # Can also run manually
+
+jobs:
+  backup-repo:
+    runs-on: ubuntu-latest
+
+    env:
+      BACKUP_DIR: ${{ github.workspace }}/repo_backup
+      DATE: ${{ github.run_id }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Create backup directory
+        run: mkdir -p $BACKUP_DIR
+
+      - name: Backup repository
+        run: |
+          echo "Creating backup of the repository..."
+          tar -czvf $BACKUP_DIR/repo_backup_${DATE}.tar.gz -C ${{ github.workspace }} .
+
+      - name: List backup files
+        run: ls -lh $BACKUP_DIR
+
+      - name: Upload backup as artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: repo-backup-${DATE}
+          path: $BACKUP_DIR/repo_backup_${DATE}.tar.gz
