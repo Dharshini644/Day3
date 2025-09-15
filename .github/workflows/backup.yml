@@ -7,9 +7,9 @@ on:
   pull_request:
     branches:
       - main
-  workflow_dispatch:           # manual trigger
+  workflow_dispatch:        # manual trigger
   schedule:
-    - cron: '*/5 * * * *'     # every 5 minutes
+    - cron: '0 0 * * *'     # runs every day at 00:00 UTC
 
 jobs:
   backup-repo:
@@ -31,7 +31,7 @@ jobs:
         run: ls -lh ${{ github.workspace }}/repo_backup
 
       - name: Upload backup as artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4  # updated to latest version
         with:
           name: repo-backup-${{ github.run_id }}
           path: ${{ github.workspace }}/repo_backup/repo_backup_*.tar.gz
